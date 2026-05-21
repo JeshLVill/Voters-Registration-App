@@ -29,9 +29,13 @@ public class MainActivity extends AppCompatActivity {
 
         Button btnLogin = findViewById(R.id.btnLogin);
         Button btnRegister = findViewById(R.id.btnRegister);
+        Button btnAdminLogin = findViewById(R.id.btnAdminLogin);
 
         btnLogin.setOnClickListener(v -> showLoginDialog());
         btnRegister.setOnClickListener(v -> showRegisterDialog());
+        btnAdminLogin.setOnClickListener(v -> {
+            Toast.makeText(this, "Admin access is restricted", Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void showLoginDialog() {
