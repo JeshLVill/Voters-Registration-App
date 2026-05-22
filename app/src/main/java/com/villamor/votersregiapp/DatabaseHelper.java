@@ -6,8 +6,6 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
-import java.util.Random;
-
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "VotersApp.db";
@@ -47,20 +45,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
         
-        String voterId = generateVoterId();
-        
-        values.put(COLUMN_VOTER_ID, voterId);
         values.put(COLUMN_FULL_NAME, fullName);
         values.put(COLUMN_EMAIL, email);
         values.put(COLUMN_PHONE, phone);
         values.put(COLUMN_PASSWORD, password);
+        values.put(COLUMN_VOTER_ID, ""); // Initialize empty
 
         long result = db.insert(TABLE_USERS, null, values);
         if (result == -1) {
-            return null; // Error or email already exists
+            return null;
         } else {
-            return voterId;
+            return "SUCCESS"; // Just return a success indicator
         }
+    }
+
+    public String assignVoterId(String email) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        String voterId = generateVoterId();
+        
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_VOTER_ID, voterId);
+        
+        db.update(TABLE_USERS, values, COLUMN_EMAIL + " = ?", new String[]{email});
+        return voterId;
     }
 
     public boolean checkUser(String email, String password) {
@@ -76,9 +83,31 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return count > 0;
     }
 
+    public Cursor getAllUsers() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.rawQuery("SELECT * FROM " + TABLE_USERS, null);
+    }
+
+    public void deleteAllData() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.delete(TABLE_USERS, null, null);
+    }
+
     private String generateVoterId() {
-        Random random = new Random();
-        int number = random.nextInt(900000) + 100000; // 6 digit number
-        return "PH-" + number;
+        SQLiteDatabase db = this.getReadableDatabase();
+        // Query to find the maximum numeric part of the Voter ID
+        String query = "SELECT MAX(CAST(SUBSTR(" + COLUMN_VOTER_ID + ", 4) AS INTEGER)) FROM " + TABLE_USERS + 
+                       " WHERE " + COLUMN_VOTER_ID + " LIKE 'PH-%'";
+        Cursor cursor = db.rawQuery(query, null);
+        
+        int nextId = 11001;
+        if (cursor != null && cursor.moveToFirst()) {
+            int maxId = cursor.getInt(0);
+            if (maxId > 0) {
+                nextId = maxId + 1;
+            }
+            cursor.close();
+        }
+        return "PH-" + nextId;
     }
 }

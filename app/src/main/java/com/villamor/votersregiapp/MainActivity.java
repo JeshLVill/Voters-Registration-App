@@ -41,7 +41,8 @@ public class MainActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(v -> showLoginDialog());
         btnRegister.setOnClickListener(v -> showRegisterDialog());
         btnAdminLogin.setOnClickListener(v -> {
-            Toast.makeText(this, "Admin access is restricted", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, AdminLoginActivity.class);
+            startActivity(intent);
         });
     }
 
@@ -71,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
                 
                 // Navigate to Voter Registration Screen
                 Intent intent = new Intent(MainActivity.this, VoterRegistrationActivity.class);
+                intent.putExtra("userEmail", email); // Pass email to track user
                 startActivity(intent);
             } else {
                 Toast.makeText(this, "Invalid email or password", Toast.LENGTH_SHORT).show();
@@ -109,7 +111,7 @@ public class MainActivity extends AppCompatActivity {
             if (voterId != null) {
                 new AlertDialog.Builder(this)
                         .setTitle("Registration Successful")
-                        .setMessage("Your account has been created.\n\nYour Voter ID is: " + voterId)
+                        .setMessage("Your account has been created successfully. You can now log in to complete your voter registration.")
                         .setPositiveButton("Login Now", (d, which) -> {
                             dialog.dismiss();
                             showLoginDialog();

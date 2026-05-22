@@ -150,7 +150,7 @@
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="match_parent"
                         android:layout_height="60dp"
-                        android:text="REGISTER NEW VOTER"
+                        android:text="REGISTER ACCOUNT"
                         android:textColor="@color/ph_red"
                         android:textSize="16sp"
                         android:textStyle="bold"

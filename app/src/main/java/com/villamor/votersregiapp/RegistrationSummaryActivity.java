@@ -15,11 +15,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class RegistrationSummaryActivity extends AppCompatActivity {
 
+    private DatabaseHelper dbHelper;
+    private String userEmail;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registration_summary);
 
+        dbHelper = new DatabaseHelper(this);
         TextView tvName = findViewById(R.id.tvSummaryFullName);
         TextView tvDob = findViewById(R.id.tvSummaryDob);
         TextView tvAddress = findViewById(R.id.tvSummaryAddress);
@@ -53,6 +57,7 @@ public class RegistrationSummaryActivity extends AppCompatActivity {
             String barangay = extras.getString("barangay", "");
             String city = extras.getString("city", "");
             String province = extras.getString("province", "");
+            userEmail = extras.getString("userEmail", "");
             String imageUriString = extras.getString("imageUri", null);
 
             tvName.setText("Name: " + firstName + " " + middleName + " " + lastName);
@@ -65,10 +70,17 @@ public class RegistrationSummaryActivity extends AppCompatActivity {
         }
 
         btnConfirm.setOnClickListener(v -> {
-            Toast.makeText(this, "Registration Successfully Completed!", Toast.LENGTH_LONG).show();
-            // In a real app, you'd send data to a server here
-            setResult(RESULT_OK);
-            finish();
+            String voterId = dbHelper.assignVoterId(userEmail);
+            
+            new AlertDialog.Builder(this)
+                    .setTitle("Registration Successful!")
+                    .setMessage("You have successfully registered as an official voter.\n\nYour Voter ID is: " + voterId)
+                    .setPositiveButton("Finish", (dialog, which) -> {
+                        setResult(RESULT_OK);
+                        finish();
+                    })
+                    .setCancelable(false)
+                    .show();
         });
 
         btnBack.setOnClickListener(v -> finish());

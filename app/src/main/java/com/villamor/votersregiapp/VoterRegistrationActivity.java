@@ -23,11 +23,14 @@ public class VoterRegistrationActivity extends AppCompatActivity {
 
     private EditText etFirstName, etMiddleName, etLastName, etDob;
     private EditText etAddress, etBarangay, etCity, etProvince;
+    private String userEmail;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_voter_registration);
+
+        userEmail = getIntent().getStringExtra("userEmail");
 
         // Initialize Views
         etFirstName = findViewById(R.id.etFirstName);
@@ -76,6 +79,7 @@ public class VoterRegistrationActivity extends AppCompatActivity {
             intent.putExtra("barangay", etBarangay.getText().toString());
             intent.putExtra("city", etCity.getText().toString());
             intent.putExtra("province", etProvince.getText().toString());
+            intent.putExtra("userEmail", userEmail);
             
             if (selectedImageUri != null) {
                 intent.putExtra("imageUri", selectedImageUri.toString());
