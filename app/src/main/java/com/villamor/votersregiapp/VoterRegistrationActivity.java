@@ -5,11 +5,14 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class VoterRegistrationActivity extends AppCompatActivity {
@@ -39,6 +42,16 @@ public class VoterRegistrationActivity extends AppCompatActivity {
         ivIdPreview = findViewById(R.id.ivIdPreview);
         Button btnUploadId = findViewById(R.id.btnUploadId);
         Button btnSubmit = findViewById(R.id.btnSubmitReg);
+        ImageButton btnBack = findViewById(R.id.btnBack);
+
+        btnBack.setOnClickListener(v -> showBackConfirmationDialog());
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                showBackConfirmationDialog();
+            }
+        });
 
         // Initialize Image Picker
         mGetContent = registerForActivityResult(new ActivityResultContracts.GetContent(),
@@ -70,6 +83,15 @@ public class VoterRegistrationActivity extends AppCompatActivity {
             
             startActivityForResult(intent, 100);
         });
+    }
+
+    private void showBackConfirmationDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Exit Registration")
+                .setMessage("Are you sure you want to go back? Your progress will be lost.")
+                .setPositiveButton("Yes, Exit", (dialog, which) -> finish())
+                .setNegativeButton("Stay", null)
+                .show();
     }
 
     @Override
