@@ -15,6 +15,20 @@
         android:background="@color/ph_blue"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="Back"
+        android:src="@android:drawable/ic_menu_revert"
+        app:layout_constraintBottom_toBottomOf="@id/regHeader"
+        app:layout_constraintStart_toStartOf="@id/regHeader"
+        app:layout_constraintTop_toTopOf="@id/regHeader"
+        app:layout_constraintVertical_bias="0.7"
+        app:tint="@color/white" />
+
     <TextView
         android:id="@+id/regHeaderText"
         android:layout_width="wrap_content"
@@ -26,7 +40,8 @@
         app:layout_constraintBottom_toBottomOf="@id/regHeader"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/regHeader" />
+        app:layout_constraintTop_toTopOf="@id/regHeader"
+        app:layout_constraintVertical_bias="0.7" />
 
     <ScrollView
         android:layout_width="match_parent"

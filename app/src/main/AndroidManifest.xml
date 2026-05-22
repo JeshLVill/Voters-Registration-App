@@ -26,6 +26,21 @@
         <activity
             android:name=".RegistrationSummaryActivity"
             android:exported="false" />
+        <activity
+            android:name=".AdminLoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AdminDashboardActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AdminMenuActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AdminUserCrudActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AdminVoterListActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
