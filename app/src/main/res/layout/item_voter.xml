@@ -44,6 +44,18 @@
             android:textColor="@color/ph_red"
             android:textStyle="bold" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnItemDelete"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="DELETE"
+            android:textColor="@color/ph_red"
+            android:visibility="gone"
+            app:icon="@android:drawable/ic_menu_delete"
+            app:iconTint="@color/ph_red" />
+
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

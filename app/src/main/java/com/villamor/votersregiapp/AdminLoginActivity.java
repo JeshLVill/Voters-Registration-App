@@ -26,7 +26,7 @@ public class AdminLoginActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(v -> {
             // Restriction removed as requested - allowing direct access for now
             Toast.makeText(this, "Admin Access Granted", Toast.LENGTH_SHORT).show();
-            Intent intent = new Intent(this, AdminDashboardActivity.class);
+            Intent intent = new Intent(this, AdminMenuActivity.class);
             startActivity(intent);
             finish();
         });

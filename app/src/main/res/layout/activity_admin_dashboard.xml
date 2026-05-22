@@ -48,7 +48,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:text="Registered Users &amp; Voter IDs"
+        android:text="Registered Voter"
         android:textColor="@color/ph_blue"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
@@ -67,13 +67,70 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/tvVoterListTitle" />
 
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/swDeleteMode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
+        android:text="Delete Mode"
+        android:textSize="12sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvVoterListTitle"
+        app:layout_constraintEnd_toStartOf="@id/btnClearAll"
+        app:layout_constraintTop_toTopOf="@id/tvVoterListTitle" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvVoterList"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="8dp"
         android:padding="8dp"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/voterActions"
         app:layout_constraintTop_toBottomOf="@id/tvVoterListTitle" />
+
+    <LinearLayout
+        android:id="@+id/voterActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:orientation="horizontal"
+        android:padding="8dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSearchVoter"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="SEARCH"
+            android:textSize="12sp"
+            app:icon="@android:drawable/ic_menu_search" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEditVoter"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="EDIT"
+            android:textSize="12sp"
+            app:icon="@android:drawable/ic_menu_edit" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDeleteVoter"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:text="DELETE"
+            android:textColor="@color/ph_red"
+            android:textSize="12sp"
+            app:icon="@android:drawable/ic_menu_delete"
+            app:iconTint="@color/ph_red" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
